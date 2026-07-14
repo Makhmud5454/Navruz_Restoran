@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choyxona — Menyu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --tile:#0e7c86; --tile-deep:#0a5a62; --cobalt:#1b3a6b;
+    --gold:#d9a441; --gold-soft:#e9c988;
+    --cream:#f7f1e3; --cream-2:#fbf7ee;
+    --ink:#20140a; --ink-soft:#6d5c48; --line:#e3d7bf;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+  .motif{display:block;margin:0 auto;width:64px;height:22px;opacity:.9}
+
+  .hero{
+    position:relative;
+    background:radial-gradient(120% 80% at 50% -10%, rgba(217,164,65,.18), transparent 60%),linear-gradient(180deg,var(--tile),var(--tile-deep));
+    color:var(--cream);text-align:center;padding:56px 22px 40px;overflow:hidden;
+  }
+  .hero::before,.hero::after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;border:1px solid rgba(233,201,136,.28)}
+  .hero::before{top:-90px;left:-70px}
+  .hero::after{bottom:-120px;right:-80px}
+  .eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:14px;font-weight:600}
+  .hero h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.4rem,7vw,3.6rem);line-height:1.05;letter-spacing:-.01em}
+  .hero h1 em{font-style:italic;color:var(--gold-soft)}
+  .hero p{margin:16px auto 0;max-width:440px;color:rgba(247,241,227,.82);font-size:.98rem;line-height:1.6}
+  .hero .hours{margin-top:22px;display:inline-flex;gap:10px;align-items:center;font-size:.82rem;letter-spacing:.04em;color:var(--gold-soft);border:1px solid rgba(233,201,136,.4);border-radius:100px;padding:8px 18px}
+
+  nav{position:sticky;top:0;z-index:20;background:rgba(247,241,227,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;max-width:960px;margin:0 auto;scrollbar-width:none}
+  .nav-inner::-webkit-scrollbar{display:none}
+  .nav-inner a{flex:0 0 auto;text-decoration:none;color:var(--ink-soft);font-size:.86rem;font-weight:600;letter-spacing:.02em;padding:9px 16px;border-radius:100px;border:1px solid transparent;transition:.2s;white-space:nowrap}
+  .nav-inner a:hover{color:var(--tile-deep)}
+  .nav-inner a.active{color:var(--tile-deep);background:#fff;border-color:var(--line);box-shadow:0 2px 8px rgba(14,124,134,.08)}
+
+  main{max-width:960px;margin:0 auto;padding:40px 20px 80px}
+  .cat{margin-bottom:52px;scroll-margin-top:74px}
+  .cat-head{text-align:center;margin-bottom:26px}
+  .cat-head .num{font-family:'Fraunces',serif;font-style:italic;color:var(--gold);font-size:.9rem;letter-spacing:.1em}
+  .cat-head h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.6rem,4vw,2.1rem);color:var(--tile-deep);margin:2px 0 8px}
+
+  .items{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:640px){.items{grid-template-columns:1fr 1fr;gap:18px}}
+
+  .item{
+    background:var(--cream-2);border:1px solid var(--line);border-radius:16px;
+    padding:14px;display:flex;gap:15px;align-items:center;cursor:pointer;
+    transition:transform .18s, box-shadow .18s, border-color .18s;
+  }
+  .item:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(27,58,107,.10);border-color:var(--gold-soft)}
+  .item:focus-visible{outline:2px solid var(--tile);outline-offset:2px}
+
+  /* --- RASM (emoji o'rniga) --- */
+  .item .photo{
+    flex:0 0 auto;width:92px;height:92px;border-radius:12px;overflow:hidden;
+    background:var(--tile);border:1px solid var(--line);
+  }
+  .item .photo img{
+    width:100%;height:100%;object-fit:cover;display:block;
+  }
+
+  .item .body{flex:1;min-width:0}
+  .item .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .item h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.08rem;color:var(--ink)}
+  .item .price{font-family:'Fraunces',serif;font-weight:600;font-size:1rem;color:var(--tile-deep);white-space:nowrap}
+  .item .desc{margin-top:5px;font-size:.85rem;color:var(--ink-soft);line-height:1.5}
+  .item .tag{display:inline-block;margin-top:9px;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--gold);background:rgba(217,164,65,.12);padding:3px 9px;border-radius:100px}
+
+  footer{background:var(--cobalt);color:var(--cream);text-align:center;padding:40px 22px}
+  footer .motif{margin-bottom:18px}
+  footer h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.5rem;margin-bottom:8px}
+  footer p{color:rgba(247,241,227,.7);font-size:.9rem;line-height:1.7}
+  footer .contact{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  footer .contact a{color:var(--gold-soft);text-decoration:none;font-size:.85rem;font-weight:600;border:1px solid rgba(233,201,136,.35);border-radius:100px;padding:9px 18px;transition:.2s}
+  footer .contact a:hover{background:rgba(233,201,136,.12)}
+  .credit{margin-top:26px;font-size:.72rem;color:rgba(247,241,227,.45);letter-spacing:.05em}
+
+  /* --- TAOM POPUP (modal) --- */
+  .modal{
+    position:fixed;inset:0;z-index:100;display:none;
+    align-items:center;justify-content:center;padding:20px;
+    background:rgba(10,42,46,.55);backdrop-filter:blur(4px);
+  }
+  .modal.open{display:flex;animation:fadeIn .2s ease}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .modal-card{
+    background:var(--cream-2);border-radius:22px;overflow:hidden;
+    max-width:460px;width:100%;max-height:90vh;overflow-y:auto;
+    box-shadow:0 24px 70px rgba(10,42,46,.4);
+    animation:popUp .25s cubic-bezier(.2,.8,.2,1);
+    position:relative;
+  }
+  @keyframes popUp{from{transform:translateY(20px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+  .modal-photo{width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--tile)}
+  .modal-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .modal-close{
+    position:absolute;top:14px;right:14px;width:38px;height:38px;border:none;
+    border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:1.3rem;
+    cursor:pointer;display:grid;place-items:center;line-height:1;transition:.2s;
+  }
+  .modal-close:hover{background:rgba(0,0,0,.7)}
+  .modal-body{padding:22px 24px 26px}
+  .modal-body .m-top{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+  .modal-body h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.55rem;color:var(--ink)}
+  .modal-body .m-price{font-family:'Fraunces',serif;font-weight:700;font-size:1.4rem;color:var(--tile-deep);white-space:nowrap}
+  .modal-body .m-tag{
+    display:inline-block;margin-top:12px;font-size:.7rem;letter-spacing:.08em;
+    text-transform:uppercase;font-weight:600;color:var(--gold);
+    background:rgba(217,164,65,.14);padding:4px 12px;border-radius:100px;
+  }
+  .modal-body .m-desc{margin-top:14px;font-size:.98rem;color:var(--ink-soft);line-height:1.65}
+  .modal-body .m-divider{margin:18px 0;color:var(--gold);opacity:.7}
+
+  @media (prefers-reduced-motion: reduce){*{transition:none !important;scroll-behavior:auto}
+    .modal.open,.modal-card{animation:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="tilemotif">
+      <path d="M32 1 L40 11 L32 21 L24 11 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="32" cy="11" r="3" fill="currentColor"/>
+      <path d="M0 11 H21 M43 11 H64" stroke="currentColor" stroke-width="1.2"/>
+      <circle cx="10" cy="11" r="2" fill="currentColor"/>
+      <circle cx="54" cy="11" r="2" fill="currentColor"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="eyebrow">Milliy taomxona · Toshkent</div>
+  <h1>Choyxona <em>Navro'z</em></h1>
+  <p>Tandirdan uzilgan non, qozon to'la palov va damli ko'k choy — mehmon uchun eng yaxshisi.</p>
+  <div class="hours">Har kuni · 09:00 — 23:00</div>
+  <svg class="motif" style="margin-top:26px;color:var(--gold-soft)" viewBox="0 0 64 22"><use href="#tilemotif"/></svg>
+</header>
+
+<nav>
+  <div class="nav-inner" id="navBar">
+    <a href="#palov" class="active">Palov &amp; taomlar</a>
+    <a href="#salat">Salatlar</a>
+    <a href="#non">Non &amp; somsa</a>
+    <a href="#ichimlik">Ichimliklar</a>
+    <a href="#shirinlik">Shirinliklar</a>
+  </div>
+</nav>
+
+<main>
+  <section class="cat" id="palov">
+    <div class="cat-head"><div class="num">— birinchi —</div><h2>Palov &amp; issiq taomlar</h2>
+      <svg class="motif" style="color:var(--gold)" viewBox="0 0 64 22"><use href="#tilemotif"/></svg></div>
+    <div class="items">
+      <div class="item" role="button" tabindex="0" data-img="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXXs1g3ojp0bcfL3ywZyV6Da9Zw-KMpZkIZlbO_H15dCVAoRkwrmzfLtRB&s=10" data-nom="Toshkent palovi" data-narx="45 000" data-desc="Devzira guruch, mol go'shti, sabzi va no'xat bilan qozonda pishirilgan." data-tag="Mashhur"><div class="photo"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXXs1g3ojp0bcfL3ywZyV6Da9Zw-KMpZkIZlbO_H15dCVAoRkwrmzfLtRB&s=10" alt="Toshkent palovi"></div><div class="body"><div class="top"><h3>Toshkent palovi</h3><span class="price">45 000</span></div><div class="desc">Devzira guruch, mol go'shti, sabzi va no'xat bilan qozonda pishirilgan.</div><span class="tag">Mashhur</span></div></div>
+      <div class="item" role="button" tabindex="0" data-img="https://images.gastronom.ru/rB504KSn0k4lnN8dxN9AMw3cseD32nUGUHnAF2yAoJo/pr:recipe-cover-image/g:ce/rs:auto:0:0:0/L2Ntcy9hbGwtaW1hZ2VzLzkxMzAzNjZmLWRkNDctNGNmYS05MDkyLTM2MmU4YzBjNmQ2ZC5qcGc.webp" data-nom="Mastava" data-narx="28 000" data-desc="Guruch va sabzavotli quyuq milliy sho'rva, qaymoq bilan."><div class="photo"><img src="https://images.gastronom.ru/rB504KSn0k4lnN8dxN9AMw3cseD32nUGUHnAF2yAoJo/pr:recipe-cover-image/g:ce/rs:auto:0:0:0/L2Ntcy9hbGwtaW1hZ2VzLzkxMzAzNjZmLWRkNDctNGNmYS05MDkyLTM2MmU4YzBjNmQ2ZC5qcGc.webp" alt="Mastava"></div><div class="body"><div class="top"><h3>Mastava</h3><span class="price">28 000</span></div><div class="desc">Guruch va sabzavotli quyuq milliy sho'rva, qaymoq bilan.</div></div></div>
+      <div class="item" role="button" tabindex="0" data-img="https://oriftolib.uz/wp-content/uploads/2020/12/kabob_shashlik_kora.jpg" data-nom="Kabob (1 six)" data-narx="22 000" data-desc="Cho'g'da pishirilgan mol go'shti kabobi, piyoz va ko'kat bilan."><div class="photo"><img src="https://oriftolib.uz/wp-content/uploads/2020/12/kabob_shashlik_kora.jpg" alt="Kabob (1 six)"></div><div class="body"><div class="top"><h3>Kabob (1 six)</h3><span class="price">22 000</span></div><div class="desc">Cho'g'da pishirilgan mol go'shti kabobi, piyoz va ko'kat bilan.</div></div></div>
+      <div class="item" role="button" tabindex="0" data-img="https://zira.uz/wp-content/uploads/2020/02/kesma-lagman.jpg" data-nom="Lag'mon" data-narx="32 000" data-desc="Qo'lda cho'zilgan xamir, go'sht va sabzavotli qayla."><div class="photo"><img src="https://zira.uz/wp-content/uploads/2020/02/kesma-lagman.jpg" alt="Lag'mon"></div><div class="body"><div class="top"><h3>Lag'mon</h3><span class="price">32 000</span></div><div class="desc">Qo'lda cho'zilgan xamir, go'sht va sabzavotli qayla.</div></div></div>
+    </div>
+  </section>
+
+  <section class="cat" id="salat">
+    <div class="cat-head"><div class="num">— ikkinchi —</div><h2>Salatlar</h2>
+      <svg class="motif" style="color:var(--gold)" viewBox="0 0 64 22"><use href="#tilemotif"/></svg></div>
+    <div class="items">
+      <div class="item" role="button" tabindex="0" data-img="https://www.ayan.kz/upload/resize_cache/iblock/b87/480_410_2/b878ed29fd0f5685a9f37429d3c286ef.jpg" data-nom="Achichuk" data-narx="15 000" data-desc="Pomidor, piyoz va achchiq qalampir — palovga eng mos hamroh."><div class="photo"><img src="https://www.ayan.kz/upload/resize_cache/iblock/b87/480_410_2/b878ed29fd0f5685a9f37429d3c286ef.jpg" alt="Achichuk"></div><div class="body"><div class="top"><h3>Achichuk</h3><span class="price">15 000</span></div><div class="desc">Pomidor, piyoz va achchiq qalampir — palovga eng mos hamroh.</div></div></div>
+      <div class="item" role="button" tabindex="0" data-img="https://img.iamcook.ru/old/upl/recipes/zen/u-6c798f9767f9bdd729b6646ba191b592.jpg" data-nom="Bahor salati" data-narx="18 000" data-desc="Yangi bodring, pomidor, ko'kat va zaytun moyi."><div class="photo"><img src="https://img.iamcook.ru/old/upl/recipes/zen/u-6c798f9767f9bdd729b6646ba191b592.jpg" alt="Bahor salati"></div><div class="body"><div class="top"><h3>Bahor salati</h3><span class="price">18 000</span></div><div class="desc">Yangi bodring, pomidor, ko'kat va zaytun moyi.</div></div></div>
+    </div>
+  </section>
+
+  <section class="cat" id="non">
+    <div class="cat-head"><div class="num">— uchinchi —</div><h2>Non &amp; somsa</h2>
+      <svg class="motif" style="color:var(--gold)" viewBox="0 0 64 22"><use href="#tilemotif"/></svg></div>
+    <div class="items">
+      <div class="item" role="button" tabindex="0" data-img="https://i.ytimg.com/vi/xP7vqci3-jU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCw2p24bXCq3EvCNc_CEqObEGj8zQ" data-nom="Tandir non" data-narx="6 000" data-desc="Har kuni ertalab tandirda yopilgan issiq non."><div class="photo"><img src="https://i.ytimg.com/vi/xP7vqci3-jU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCw2p24bXCq3EvCNc_CEqObEGj8zQ" alt="Tandir non"></div><div class="body"><div class="top"><h3>Tandir non</h3><span class="price">6 000</span></div><div class="desc">Har kuni ertalab tandirda yopilgan issiq non.</div></div></div>
+      <div class="item" role="button" tabindex="0" data-img="https://avatars.mds.yandex.net/get-altay/16319048/2a0000019b64c8a9d20a7da6ad06c17cc1f6/L_height" data-nom="Go'shtli somsa" data-narx="12 000" data-desc="Tandir somsasi, mol go'shti va piyoz bilan." data-tag="Tavsiya"><div class="photo"><img src="https://avatars.mds.yandex.net/get-altay/16319048/2a0000019b64c8a9d20a7da6ad06c17cc1f6/L_height" alt="Go'shtli somsa"></div><div class="body"><div class="top"><h3>Go'shtli somsa</h3><span class="price">12 000</span></div><div class="desc">Tandir somsasi, mol go'shti va piyoz bilan.</div><span class="tag">Tavsiya</span></div></div>
+    </div>
+  </section>
+
+  <section class="cat" id="ichimlik">
+    <div class="cat-head"><div class="num">— to'rtinchi —</div><h2>Ichimliklar</h2>
+      <svg class="motif" style="color:var(--gold)" viewBox="0 0 64 22"><use href="#tilemotif"/></svg></div>
+    <div class="items">
+      <div class="item" role="button" tabindex="0" data-img="https://oziqovqat.com/uploads/products/3513/gallery/iODcwulIgG.jpg" data-nom="Ko'k choy (choynak)" data-narx="8 000" data-desc="An'anaviy damlangan ko'k choy, bir choynak."><div class="photo"><img src="https://oziqovqat.com/uploads/products/3513/gallery/iODcwulIgG.jpg" alt="Ko'k choy (choynak)"></div><div class="body"><div class="top"><h3>Ko'k choy (choynak)</h3><span class="price">8 000</span></div><div class="desc">An'anaviy damlangan ko'k choy, bir choynak.</div></div></div>
+      <div class="item" role="button" tabindex="0" data-img="https://api.cabinet.smart-market.uz/uploads/images/8a8386024133e49d5dca7d4a" data-nom="Chalop / ayron" data-narx="10 000" data-desc="Sovuq, ko'katli qatiqli ichimlik."><div class="photo"><img src="https://api.cabinet.smart-market.uz/uploads/images/8a8386024133e49d5dca7d4a" alt="Chalop / ayron"></div><div class="body"><div class="top"><h3>Chalop / ayron</h3><span class="price">10 000</span></div><div class="desc">Sovuq, ko'katli qatiqli ichimlik.</div></div></div>
+    </div>
+  </section>
+
+  <section class="cat" id="shirinlik">
+    <div class="cat-head"><div class="num">— beshinchi —</div><h2>Shirinliklar</h2>
+      <svg class="motif" style="color:var(--gold)" viewBox="0 0 64 22"><use href="#tilemotif"/></svg></div>
+    <div class="items">
+      <div class="item" role="button" tabindex="0" data-img="https://admin.ishonch.uz/media/dropzone/news/2025/7/27/fegvhvydcabbchtlshwsdgxvbhtdug11_26_10.jpg.1500x1500_q85.webp" data-nom="Qovun (mavsumiy)" data-narx="14 000" data-desc="Shirin, mavsumiy o'zbek qovuni."><div class="photo"><img src="https://admin.ishonch.uz/media/dropzone/news/2025/7/27/fegvhvydcabbchtlshwsdgxvbhtdug11_26_10.jpg.1500x1500_q85.webp" alt="Qovun (mavsumiy)"></div><div class="body"><div class="top"><h3>Qovun (mavsumiy)</h3><span class="price">14 000</span></div><div class="desc">Shirin, mavsumiy o'zbek qovuni.</div></div></div>
+      <div class="item" role="button" tabindex="0" data-img="https://ir.ozone.ru/s3/multimedia-1-c/7660203924.jpg" data-nom="Navvot &amp; parvarda" data-narx="9 000" data-desc="Choyga an'anaviy shirinliklar to'plami."><div class="photo"><img src="https://ir.ozone.ru/s3/multimedia-1-c/7660203924.jpg" alt="Navvot &amp; parvarda"></div><div class="body"><div class="top"><h3>Navvot &amp; parvarda</h3><span class="price">9 000</span></div><div class="desc">Choyga an'anaviy shirinliklar to'plami.</div></div></div>
+    </div>
+  </section>
+</main>
+
+<!-- TAOM POPUP -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mNom">
+    <div class="modal-photo"><img id="mImg" src="" alt=""></div>
+    <button class="modal-close" id="mClose" aria-label="Yopish">&times;</button>
+    <div class="modal-body">
+      <div class="m-top"><h3 id="mNom"></h3><span class="m-price" id="mNarx"></span></div>
+      <div id="mTagWrap"></div>
+      <svg class="motif m-divider" viewBox="0 0 64 22"><use href="#tilemotif"/></svg>
+      <div class="m-desc" id="mDesc"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <svg class="motif" style="color:var(--gold-soft)" viewBox="0 0 64 22"><use href="#tilemotif"/></svg>
+  <h3>Choyxona Navro'z</h3>
+  <p>Toshkent sh., Amir Temur ko'chasi, 12-uy<br>Stol band qilish uchun qo'ng'iroq qiling</p>
+  <div class="contact">
+    <a href="tel:+998900000000">☎ +998 90 000 00 00</a>
+    <a href="https://t.me/">✈ Telegram</a>
+    <a href="https://instagram.com/">◎ Instagram</a>
+  </div>
+  <div class="credit">QR-menyu · UstozLock uslubida yaratildi</div>
+</footer>
+
+<script>
+  const links = document.querySelectorAll('#navBar a');
+  const cats = document.querySelectorAll('.cat');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        links.forEach(l=>l.classList.toggle('active', l.getAttribute('href')==='#'+id));
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  cats.forEach(c=>obs.observe(c));
+
+  // --- TAOM POPUP (modal) ---
+  const modal   = document.getElementById('modal');
+  const mImg     = document.getElementById('mImg');
+  const mNom     = document.getElementById('mNom');
+  const mNarx    = document.getElementById('mNarx');
+  const mDesc    = document.getElementById('mDesc');
+  const mTagWrap = document.getElementById('mTagWrap');
+  const mClose   = document.getElementById('mClose');
+
+  function ochModal(item){
+    mImg.src = item.dataset.img;
+    mImg.alt = item.dataset.nom;
+    mNom.textContent  = item.dataset.nom;
+    mNarx.textContent = item.dataset.narx + " so'm";
+    mDesc.textContent = item.dataset.desc;
+    if(item.dataset.tag){
+      mTagWrap.innerHTML = '<span class="m-tag">'+item.dataset.tag+'</span>';
+    } else {
+      mTagWrap.innerHTML = '';
+    }
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    mClose.focus();
+  }
+
+  function yopModal(){
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  }
+
+  // Har bir taomga bosilganda ochilsin (sichqoncha va klaviatura)
+  document.querySelectorAll('.item').forEach(item=>{
+    item.addEventListener('click', ()=>ochModal(item));
+    item.addEventListener('keydown', e=>{
+      if(e.key==='Enter' || e.key===' '){ e.preventDefault(); ochModal(item); }
+    });
+  });
+
+  // Yopish: X tugma, tashqariga bosish, Escape
+  mClose.addEventListener('click', yopModal);
+  modal.addEventListener('click', e=>{ if(e.target===modal) yopModal(); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') yopModal(); });
+</script>
+</body>
+</html>
